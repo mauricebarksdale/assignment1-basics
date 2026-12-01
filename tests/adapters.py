@@ -17,6 +17,7 @@ from cs336_basics.models.embedding import Embedding
 from cs336_basics.models.rmsnorm import RMSNorm
 from cs336_basics.models.positionwise_feedforward import PositionWiseFeedForward
 from cs336_basics.models.rope import RotaryPositionalEmbedding
+import cs336_basics.models.functional as F
 
 def run_linear(
     d_in: int,
@@ -444,7 +445,7 @@ def run_softmax(in_features: Float[Tensor, " ..."], dim: int) -> Float[Tensor, "
         Float[Tensor, "..."]: Tensor of with the same shape as `in_features` with the output of
         softmax normalizing the specified `dim`.
     """
-    raise NotImplementedError
+    return F.softmax(in_features, dim)
 
 
 def run_cross_entropy(
