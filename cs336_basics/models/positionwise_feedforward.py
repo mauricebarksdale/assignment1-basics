@@ -1,5 +1,6 @@
 import torch
-from torch import nn
+from torch import nn, Tensor
+from jaxtyping import Float
 from .linear import Linear
 from . import functional as F
 
@@ -18,7 +19,7 @@ class PositionWiseFeedForward(nn.Module):
         self.w2 = Linear(self.d_ff, self.d_model, device, dtype)
         self.w3 = Linear(self.d_model, self.d_ff, device, dtype)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        gate: torch.Tensor = self.w1(x)
-        val: torch.Tensor = self.w3(x)
+    def forward(self, x: Float[Tensor, "... d_model"]) -> Float[Tensor, "... d_model"]:
+        gate: Float[Tensor, "... d_ff"] = self.w1(x)
+        val: Float[Tensor, "... d_ff"] = self.w3(x)
         return self.w2(F.silu(gate) * val)

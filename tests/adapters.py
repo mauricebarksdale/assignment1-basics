@@ -37,7 +37,7 @@ def run_linear(
         Float[Tensor, "... d_out"]: The transformed output of your linear module.
     """
     W = Linear(d_in, d_out)
-    W.load_state_dict(state_dict={"W": weights})
+    W.load_state_dict(state_dict={"weight": weights})
     return W.forward(in_features)
 
 def run_embedding(
